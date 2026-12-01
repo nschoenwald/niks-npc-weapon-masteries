@@ -1,0 +1,47 @@
+{
+  "id": "niks-npc-weapon-masteries",
+  "title": "Nik's NPC Weapon Masteries",
+  "description": "Lets D&D 5e NPCs use the masteries of their weapons, optionally only from a minimum Challenge Rating. Integrates with Nik's DnD5e Tweaks.",
+  "url": "https://github.com/nschoenwald/niks-npc-weapon-masteries",
+  "manifest": "https://github.com/nschoenwald/niks-npc-weapon-masteries/releases/latest/download/module.json",
+  "download": "https://github.com/nschoenwald/niks-npc-weapon-masteries/releases/latest/download/module.zip",
+  "bugs": "https://github.com/nschoenwald/niks-npc-weapon-masteries/issues",
+  "version": "14.0.0",
+  "compatibility": {
+    "minimum": "14.371",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "socket": false,
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.2",
+          "verified": "6.1.2",
+          "maximum": "6.1.99"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "niks-dnd5e-tweaks",
+        "type": "module",
+        "manifest": "https://github.com/nschoenwald/niks-dnd5e-tweaks/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "14.130.0"
+        }
+      }
+    ]
+  },
+  "authors": [
+    {
+      "name": "nikolai.sw"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ]
+}

@@ -14,6 +14,7 @@
  * masteries (`mastery.bonus`, e.g. Tactical Master) are a character feature and aren't offered.
  *
  * @introduced v14.0.0
+ * @updated v14.1.0 (creature type filter)
  */
 import { MODULE_ID, debug, getSetting } from "./context.js";
 import { patchMethod } from "./utils/patch-helper.js";
@@ -60,6 +61,25 @@ export const BASE_WEAPON_MASTERIES = Object.freeze({
     whip: "slow"
 });
 
+/** Value of the creature type filter for NPCs whose type is a custom text (`system.details.type.value` "custom"). */
+export const CUSTOM_CREATURE_TYPE = "custom";
+
+/** Parsed creature type filter, cached by the stored string. */
+let _typeFilter = { raw: null, types: new Set() };
+
+/**
+ * The creature types of the filter setting (empty: every type).
+ * @returns {Set<string>}
+ */
+function _allowedCreatureTypes() {
+    const raw = getSetting("npcMasteryCreatureTypes") ?? "";
+    if (raw !== _typeFilter.raw) {
+        const types = new Set(String(raw).split(",").map(t => t.trim().toLocaleLowerCase()).filter(Boolean));
+        _typeFilter = { raw, types };
+    }
+    return _typeFilter.types;
+}
+
 /**
  * Whether an actor is an NPC that uses weapon masteries under the current settings.
  * Part of the module API (`game.modules.get("niks-npc-weapon-masteries").api.hasMasteries`).
@@ -73,7 +93,9 @@ export function hasMasteries(actor) {
         const minCr = Number(getSetting("npcMasteryMinCr")) || 0;
         // NPCs without a Challenge Rating (null) count as 0
         const cr = Number(actor.system?.details?.cr) || 0;
-        return cr >= minCr;
+        if (cr < minCr) return false;
+        const types = _allowedCreatureTypes();
+        return !types.size || types.has(actor.system?.details?.type?.value);
     } catch {
         // Settings not registered yet
         return false;

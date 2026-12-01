@@ -1,6 +1,6 @@
 # Nik's NPC Weapon Masteries
 
-Lets NPCs in D&D 5e (2024 rules) use the masteries of their weapons, the way characters with the Weapon Mastery feature do. A Challenge Rating filter decides which NPCs get them, for example only NPCs of CR 5 or higher.
+Lets NPCs in D&D 5e (2024 rules) use the masteries of their weapons, the way characters with the Weapon Mastery feature do. Filters for Challenge Rating and creature type decide which NPCs get them, for example only Humanoids and Giants of CR 5 or higher.
 
 Requires **Nik's DnD5e Tweaks** (14.130.0 or later), which brings **Nik's Foundry Tweaks**. The settings are in the Tweaks dashboard (Configure Settings → Nik's Foundry Tweaks), on the **Rolls & Damage** tab under **Weapon Mastery**.
 
@@ -20,13 +20,14 @@ Bonus masteries (such as the Fighter's Tactical Master) are character features a
 |---|---|---|
 | NPC Weapon Masteries | On | Turns the feature on for the world. |
 | Minimum Challenge Rating | 0 (every NPC) | Only NPCs with at least this CR use weapon masteries. NPCs without a CR count as 0. |
+| Creature Types | None checked (every type) | Only NPCs of the checked creature types use weapon masteries. Several types can be checked. **Custom Type** covers NPCs whose type is a custom text. |
 | Use the Base Weapon's Mastery | On | Weapons without a mastery of their own, such as many older monster attacks, use the Player's Handbook mastery of their base weapon (a Scimitar gets Nick, a Longbow Slow). Weapons without a base weapon, such as claws and bites, get none. |
 
 Changing a setting takes effect with the next attack, no reload needed.
 
 ### For other modules
 
-`game.modules.get("niks-npc-weapon-masteries").api.hasMasteries(actor)` tells whether an actor is an NPC that currently uses weapon masteries.
+`game.modules.get("niks-npc-weapon-masteries").api.hasMasteries(actor)` tells whether an actor is an NPC that currently uses weapon masteries (enable setting, Challenge Rating and creature type filters).
 
 ## License
 

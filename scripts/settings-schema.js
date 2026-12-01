@@ -7,7 +7,9 @@
  * `settings-registration` in `main.js` registers the Foundry settings from this schema too.
  *
  * @introduced v14.0.0
+ * @updated v14.1.0 (creature type filter)
  */
+import { CUSTOM_CREATURE_TYPE } from "./npc-masteries.js";
 
 /** Challenge Ratings offered as the minimum: value (stored as a string) and label. */
 const CR_CHOICES = [
@@ -17,6 +19,33 @@ const CR_CHOICES = [
     { value: "0.5", label: "1/2" },
     ...Array.from({ length: 30 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))
 ];
+
+/**
+ * Options of the creature type picker: dnd5e's creature types, plus NPCs whose type is a custom text.
+ * @returns {object[]}
+ */
+function _creatureTypeGroups() {
+    const choices = Object.entries(CONFIG.DND5E.creatureTypes ?? {})
+        .map(([value, config]) => ({ value, label: game.i18n.localize(config.label), img: config.icon }))
+        .sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+    choices.push({ value: CUSTOM_CREATURE_TYPE, label: game.i18n.localize("DND5E.CreatureTypeSelectorCustom") });
+    return [{ label: game.i18n.localize("DND5E.CreatureType"), choices }];
+}
+
+/**
+ * Map an entry typed by hand (a key or a label, any case) to its creature type key.
+ * @param {string} entry
+ * @returns {string|null}
+ */
+function _normalizeCreatureType(entry) {
+    const wanted = String(entry ?? "").trim().toLocaleLowerCase();
+    if (!wanted) return null;
+    for (const group of _creatureTypeGroups()) {
+        const match = group.choices.find(c => (c.value === wanted) || (c.label.toLocaleLowerCase() === wanted));
+        if (match) return match.value;
+    }
+    return null;
+}
 
 /**
  * @returns {object[]} The tabs of this module's dashboard schema.
@@ -54,6 +83,24 @@ export function getSettingsSchema() {
                             type: "Select",
                             default: "0",
                             choices: CR_CHOICES,
+                            scope: "world",
+                            parentKey: "enableNpcWeaponMasteries"
+                        },
+                        {
+                            key: "npcMasteryCreatureTypes",
+                            introduced: "14.1.0",
+                            name: "Creature Types",
+                            list: true,
+                            choicePicker: {
+                                getGroups: _creatureTypeGroups,
+                                normalize: _normalizeCreatureType,
+                                mode: "select",
+                                noun: "creature types",
+                                resetTitle: "Uncheck all creature types"
+                            },
+                            hint: "Only NPCs of the checked creature types use weapon masteries, e.g. Humanoid and Giant. Custom Type covers NPCs whose type is a custom text. Nothing checked allows every creature type.",
+                            type: "String",
+                            default: "",
                             scope: "world",
                             parentKey: "enableNpcWeaponMasteries"
                         },

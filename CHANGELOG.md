@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.1.0] - 2026-12-01
+### Added
+- **Creature Types**: Give weapon masteries only to NPCs of the creature types you check, for example only Humanoids and Giants. Several types can be checked; with none checked, every type qualifies.
+
 ## [14.0.0] - 2026-12-01
 ### Added
 - **NPC Weapon Masteries**: NPCs can use the masteries of their weapons. The attack card shows the mastery, and Nik's DnD5e Tweaks automates it as it does for characters (Sap, Slow, Topple, Vex, Graze and Cleave).

@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.1.1] - 2026-12-08
+### Changed
+- **Creature Types**: The checked types are stored as a list, like the other lists in the Tweaks dashboard. Your choice is kept. Needs Nik's Foundry Tweaks 14.32.0.
+
 ## [14.1.0] - 2026-12-01
 ### Added
 - **Creature Types**: Give weapon masteries only to NPCs of the creature types you check, for example only Humanoids and Giants. Several types can be checked; with none checked, every type qualifies.

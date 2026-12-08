@@ -15,6 +15,7 @@
  *
  * @introduced v14.0.0
  * @updated v14.1.0 (creature type filter)
+ * @updated v14.1.1 (Creature Types read as an array)
  */
 import { MODULE_ID, debug, getSetting } from "./context.js";
 import { patchMethod } from "./utils/patch-helper.js";
@@ -64,7 +65,7 @@ export const BASE_WEAPON_MASTERIES = Object.freeze({
 /** Value of the creature type filter for NPCs whose type is a custom text (`system.details.type.value` "custom"). */
 export const CUSTOM_CREATURE_TYPE = "custom";
 
-/** Parsed creature type filter, cached by the stored string. */
+/** Parsed creature type filter, cached by the setting's value (a new array on every change). */
 let _typeFilter = { raw: null, types: new Set() };
 
 /**
@@ -72,9 +73,10 @@ let _typeFilter = { raw: null, types: new Set() };
  * @returns {Set<string>}
  */
 function _allowedCreatureTypes() {
-    const raw = getSetting("npcMasteryCreatureTypes") ?? "";
+    const raw = getSetting("npcMasteryCreatureTypes");
     if (raw !== _typeFilter.raw) {
-        const types = new Set(String(raw).split(",").map(t => t.trim().toLocaleLowerCase()).filter(Boolean));
+        const list = Array.isArray(raw) ? raw : String(raw ?? "").split(",");
+        const types = new Set(list.map(t => String(t).trim().toLocaleLowerCase()).filter(Boolean));
         _typeFilter = { raw, types };
     }
     return _typeFilter.types;

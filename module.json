@@ -6,7 +6,7 @@
   "manifest": "https://github.com/nschoenwald/niks-npc-weapon-masteries/releases/latest/download/module.json",
   "download": "https://github.com/nschoenwald/niks-npc-weapon-masteries/releases/latest/download/module.zip",
   "bugs": "https://github.com/nschoenwald/niks-npc-weapon-masteries/issues",
-  "version": "14.1.0",
+  "version": "14.1.1",
   "compatibility": {
     "minimum": "14.371",
     "verified": "14.371",
@@ -32,6 +32,14 @@
         "manifest": "https://github.com/nschoenwald/niks-dnd5e-tweaks/releases/latest/download/module.json",
         "compatibility": {
           "minimum": "14.130.0"
+        }
+      },
+      {
+        "id": "niks-foundry-tweaks",
+        "type": "module",
+        "manifest": "https://github.com/nschoenwald/niks-foundry-tweaks/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "14.32.0"
         }
       }
     ]

@@ -8,6 +8,7 @@
  *
  * @introduced v14.0.0
  * @updated v14.1.0 (creature type filter)
+ * @updated v14.1.1 (Creature Types stored as an array)
  */
 import { CUSTOM_CREATURE_TYPE } from "./npc-masteries.js";
 
@@ -99,8 +100,8 @@ export function getSettingsSchema() {
                                 resetTitle: "Uncheck all creature types"
                             },
                             hint: "Only NPCs of the checked creature types use weapon masteries, e.g. Humanoid and Giant. Custom Type covers NPCs whose type is a custom text. Nothing checked allows every creature type.",
-                            type: "String",
-                            default: "",
+                            type: "Array",
+                            default: [],
                             scope: "world",
                             parentKey: "enableNpcWeaponMasteries"
                         },

@@ -9,13 +9,27 @@
  *   (`game.modules.get(MODULE_ID).api.hasMasteries(actor)`).
  *
  * @introduced v14.0.0
+ * @updated v14.1.1 (schema type "Array" for list settings)
  */
 import { MODULE_ID } from "./context.js";
 import { getSettingsSchema } from "./settings-schema.js";
 import { BASE_WEAPON_MASTERIES, hasMasteries, initNpcMasteries } from "./npc-masteries.js";
 
+/**
+ * Setting type of list settings (schema type "Array"). Foundry calls it with the stored value: arrays are kept, a
+ * comma-separated string stored before 14.1.1 is split, so readers always get an array. Same as `ListSettingType` in
+ * Nik's Foundry Tweaks' settings-list-editor.js (an arrow function, so Foundry calls it without `new`).
+ * @param {*} value
+ * @returns {string[]}
+ */
+const ListSettingType = (value) => {
+    if (Array.isArray(value)) return value.filter(entry => (typeof entry === "string") && entry.trim());
+    if (typeof value === "string") return value.split(",").map(entry => entry.trim()).filter(Boolean);
+    return [];
+};
+
 /** Schema type → setting data type. */
-const SETTING_TYPES = Object.freeze({ Boolean, Number, String, Select: String });
+const SETTING_TYPES = Object.freeze({ Array: ListSettingType, Boolean, Number, String, Select: String });
 
 /** Register every setting of the dashboard schema. */
 function registerSettings() {

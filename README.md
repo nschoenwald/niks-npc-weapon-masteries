@@ -2,7 +2,7 @@
 
 Lets NPCs in D&D 5e (2024 rules) use the masteries of their weapons, the way characters with the Weapon Mastery feature do. Filters for Challenge Rating and creature type decide which NPCs get them, for example only Humanoids and Giants of CR 5 or higher.
 
-Requires **Nik's DnD5e Tweaks** (14.130.0 or later), which brings **Nik's Foundry Tweaks**. The settings are in the Tweaks dashboard (Configure Settings → Nik's Foundry Tweaks), on the **Rolls & Damage** tab under **Weapon Mastery**.
+Requires **Nik's DnD5e Tweaks** (14.130.0 or later), which brings **Nik's Foundry Tweaks** (14.32.0 or later). The settings are in the Tweaks dashboard (Configure Settings → Nik's Foundry Tweaks), on the **Rolls & Damage** tab under **Weapon Mastery**.
 
 ## NPC Weapon Masteries
 
